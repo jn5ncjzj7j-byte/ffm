@@ -57,7 +57,7 @@ final contentWithHud = FpsHudGate(
 );
 ```
 
-Then use `contentWithHud` in both existing return paths inside that builder:
+In the accessibility return path, change the child to `contentWithHud`:
 
 ```dart
 if (kDebugMode && _debugAccessibility) {
@@ -66,12 +66,9 @@ if (kDebugMode && _debugAccessibility) {
     child: contentWithHud,
   );
 }
-
-return AnnotatedRegion<SystemUiOverlayStyle>(
-  value: /* keep Hiddify's existing SystemUiOverlayStyle value */,
-  child: contentWithHud,
-);
 ```
+
+In the normal return path, keep Hiddify's existing `AnnotatedRegion<SystemUiOverlayStyle>` configuration and change only its child from `content` to `contentWithHud`.
 
 Keep the rest of Hiddify's builder, theme, router, `ConnectionWrapper`, and `NetworkExtension` code unchanged. Do not put the HUD in the native iOS extension or attempt to display it outside Hiddify.
 
